@@ -1,0 +1,37 @@
+services:
+  db:
+    image: mariadb
+    container_name: nc-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: ncuser
+      MYSQL_PASSWORD: ncpass
+    volumes:
+      - db_data:/var/lib/mysql
+
+  redis:
+    image: redis
+    container_name: nc-redis
+
+  app:
+    image: nextcloud
+    container_name: nextcloud-app
+    ports:
+      - "8002:80"   # KHÔNG trùng bài trước
+    environment:
+      MYSQL_HOST: db
+      MYSQL_DATABASE: nextcloud
+      MYSQL_USER: ncuser
+      MYSQL_PASSWORD: ncpass
+      REDIS_HOST: redis
+    depends_on:
+      - db
+      - redis
+    volumes:
+      - nextcloud_data:/var/www/html
+
+volumes:
+  db_data:
+  nextcloud_data:

@@ -1,0 +1,40 @@
+services:
+  redis:
+    image: redis
+    container_name: redis
+
+  db:
+    image: postgres
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: votes
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  vote:
+    image: dockersamples/examplevotingapp_vote
+    container_name: vote
+    ports:
+      - "5005:80"
+    depends_on:
+      - redis
+
+  result:
+    image: dockersamples/examplevotingapp_result
+    container_name: result
+    ports:
+      - "5006:80"
+    depends_on:
+      - db
+
+  worker:
+    image: dockersamples/examplevotingapp_worker
+    container_name: worker
+    depends_on:
+      - redis
+      - db
+
+volumes:
+  db_data:

@@ -1,0 +1,13 @@
+services:
+  app:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "3006:3006"
+
+  test:
+    build: .
+    volumes:
+      - .:/app
+    command: npm test

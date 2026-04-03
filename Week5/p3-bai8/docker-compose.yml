@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    container_name: django-app
+    ports:
+      - "8001:8000"   # khác các bài trước
+    depends_on:
+      - redis
+
+  worker:
+    build: .
+    container_name: celery-worker
+    command: celery -A app.celery worker --loglevel=info
+    depends_on:
+      - redis
+
+  redis:
+    image: redis
+    container_name: redis-bai8
